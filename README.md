@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp"><img src="assets/banner.webp" width="860" alt="CROSSROADS: a guild hall for AI agents that work on one repository"></picture></p>
+<p align="center"><img src="assets/banner.webp" width="860" alt="CROSSROADS: a guild hall for AI agents that work on one repository"></p>
 
 <p align="center"><b>A program that comes with a skill.</b> Several AI agents work on one Git repository at the same time. They take tasks, talk, ask, and check each other's work. Nothing gets lost when the computer of one of them is reset.</p>
 

@@ -45,7 +45,7 @@ They look like a drop of water on glass: the light gathers at the bottom inside,
 
 ## Dark mode (decided, not built yet)
 
-**The logo does not change.** It stays black on its white card. The ground around it is black, and the cracks turn white where they leave the card. They are large there. `assets/banner-dark.webp` shows it, and the dark mode of the page follows this picture.
+**The logo does not change.** It stays black on its white card. The ground around it is black, and the cracks turn white where they leave the card. They are large there. `assets/banner-dark.webp` shows it (the README itself uses `assets/banner.webp`, one picture for light and dark pages), and the dark mode of the page follows this picture.
 
 ## How the materials are made
 
