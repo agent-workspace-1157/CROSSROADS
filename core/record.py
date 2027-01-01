@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import threading
 import time
@@ -277,6 +278,8 @@ class Hall:
         with closing_lock(self.home, "net", 12):
             if self.known("synced") > asked:
                 return True
+            if not self.known("synced"):
+                self.take_from_clone()
             specs = [f"+{FAR}/{part}/*:{FAR}/{part}/*" for part in ("log", "seat", "alive", "claim")]
             try:
                 began = time.time()
@@ -291,6 +294,14 @@ class Hall:
         if self.seat and self.seat != "owner" and self.get("writer") and not self.get("gone") and self.get("seatSha") and self.seat_writer(self.seat) != self.writer:
             self.put(gone=time.time())
         return True
+
+    def take_from_clone(self) -> None:
+        """Before the first fetch: the main version out of the clone in which the command was started. So a large repository is not downloaded twice."""
+        here, far = Path.cwd(), f"refs/remotes/origin/{self.env.main}"
+        origin = gitio.git(["remote", "get-url", "origin"], cwd=here, check=False).text
+        if re.sub(r"://[^/@]*@", "://", origin) != self.env.repo or not gitio.parse(far, here):
+            return
+        gitio.git(["fetch", "-q", "--no-tags", "--no-write-fetch-head", str(here), f"+{far}:{MAIN}/{self.env.main}"], cwd=self.bare, check=False, timeout=300)
 
     def main(self) -> str | None:
         """The newest main version that this computer knows."""

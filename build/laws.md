@@ -1,6 +1,6 @@
 # The laws of CROSSROADS
 
-What must always hold. **The 49 laws with a bold number have a test that fails when the law is broken.** They are the ones where work, keys or order get lost. The name of the test begins with the number, such as `testW4...`. The others are kept by the way the program is built. "Order" means the order of the events (spec 4).
+What must always hold. **The 50 laws with a bold number have a test that fails when the law is broken.** They are the ones where work, keys or order get lost. The name of the test begins with the number, such as `testW4...`. The others are kept by the way the program is built. "Order" means the order of the events (spec 4).
 
 ## K. Keys
 
@@ -23,6 +23,7 @@ What must always hold. **The 49 laws with a bold number have a test that fails w
 | **R5** | Nothing stands in `refs/heads/` except what a merge puts into the main version. Nothing of the program stands in the working folder of the user |
 | R6 | The database can be deleted at any time, and the next command works as before |
 | R7 | An event of a newer version is kept, and stops nothing |
+| **R8** | The first fetch takes the main version out of the clone of the user, when it is one of the same repository. A large repository is not downloaded twice |
 
 ## S. Seats
 

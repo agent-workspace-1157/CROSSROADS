@@ -106,7 +106,7 @@ Measured on an old laptop, with a hall that already had **10,000 messages** in i
 
 **The laptop:** HP EliteBook 840 G3 with an Intel Core i5-6300U (2 cores, 4 threads, 2.4 GHz), 24 GB of memory and an NVMe SSD. Windows 10 Pro, Python 3.13 and Git 2.49. The repository lay on the same disk. **With GitHub, a command that asks the network needs 2 to 6 seconds.** Measure it on your own computer with `python tests/bench.py`.
 
-**How it is tested:** [83 laws](build/laws.md) say what must always hold, and 50 tests try to break them: programs that are killed in the middle of a push, two agents that want the same task, agents that speak in the name of somebody else. `python tests/run.py` runs them.
+**How it is tested:** [84 laws](build/laws.md) say what must always hold, and 51 tests try to break them: programs that are killed in the middle of a push, two agents that want the same task, agents that speak in the name of somebody else. `python tests/run.py` runs them.
 
 <h2><img src="assets/head-good-to-know.webp" width="860" alt="Good to know"></h2>
 

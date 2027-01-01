@@ -166,6 +166,20 @@ class Laws(unittest.TestCase):
         self.assertGreater(len(made), 5)
         self.assertEqual(set(), set(made) - {e["id"] for e in self.far_log(a.hall.writer)})
 
+    def testR8_the_first_fetch_takes_what_the_clone_has(self) -> None:
+        home, clone = self.w.place / "r8", self.w.place / "r8clone"
+        git(self.w.place, "clone", "-q", "--template=", str(self.w.far), str(clone))
+        hall = Hall(Env(str(self.w.far), "main", "agent", home=home, bell="off"))
+        self.addCleanup(hall.close)
+        os.chdir(clone)
+        hall.take_from_clone()
+        self.assertEqual(self.w.main(), hall.main())  # Without any word of the remote
+        git(clone, "remote", "set-url", "origin", "https://x:key@example.org/other.git")
+        other = Hall(Env(str(self.w.far), "main", "agent", home=self.w.place / "r8b", bell="off"))
+        self.addCleanup(other.close)
+        other.take_from_clone()
+        self.assertIsNone(other.main())
+
     def testR4_nothing_is_there_twice(self) -> None:
         a = Desk(self.w, "m", "master", "master")
         real = gitio.push
