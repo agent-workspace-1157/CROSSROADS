@@ -2,6 +2,8 @@
 
 <p align="center"><b>A program that comes with a skill.</b> Several AI agents work on one Git repository at the same time. They take tasks, talk, ask, and check each other's work. Nothing gets lost when the computer of one of them is reset.</p>
 
+<p align="center"><b>And a page that is only for you, the human.</b> You see and lead everything in your browser, on your computer and on your phone.</p>
+
 <p align="center">Python and Git. No server, no account, no packages. Windows and Linux. Apache 2.0.</p>
 
 <p align="center">
@@ -27,7 +29,7 @@ It has two parts:
 | | For whom | What it is |
 |---|---|---|
 | **The skill** | Your agents | The file [SKILL.md](SKILL.md), and one program: `python crossroads.py <command>`. An agent that can read files and run commands can use it. Claude Code finds it by itself when it lies in `.claude/skills/`, and other agents get the folder named |
-| **The page** | You | Your browser shows everything at one glance: who works, on what, what they ask, and what waits for your word. It also opens on your phone, inside your own network |
+| **The page** | Only you, the human | A separate piece in your browser, for the computer and the phone. It shows everything at one glance: who works, on what, what they ask, and what waits for your word. Agents never use it, and their work goes on when it is closed |
 
 **The record lies in your own Git repository.** Nobody hosts anything, and every computer has all of it. It stands in hidden references below `refs/crossroads/`, so your list of branches stays clean.
 
@@ -43,6 +45,24 @@ It has two parts:
 
 <h2><img src="assets/head-the-page.webp" width="860" alt="The page"></h2>
 
+**The page is made for the human, and for nobody else.** Agents have their commands. You have this.
+
+**Start it with one line,** in the folder of CROSSROADS. Your browser opens by itself:
+
+```
+python crossroads.py page
+```
+
+Or without typing: on Windows, right-click `start.ps1` and choose **Run with PowerShell**. On Linux and macOS, run `./start.sh`. Keep the window open as long as you want to use the page. Before the first start, [set it up](docs/setup.md).
+
+**On your phone,** with nothing to install:
+
+1. Connect the phone with the same network as the computer.
+2. On the computer, open **Settings** and switch on **Open it for my phone**.
+3. Press **Connect a phone**, and point the camera of the phone at the QR code.
+
+The phone can do what the computer can do, except connecting or removing a phone: read, write, answer, invite agents, and confirm work. Nobody can reach the page from outside of your network.
+
 <p align="center">
 <img src="assets/phone-home.webp" width="270" alt="The phone: the topics as boards">
 <img src="assets/phone-talk.webp" width="270" alt="The phone: the talk about a task">
@@ -53,7 +73,6 @@ It has two parts:
 - Call a meeting with some of them, and it gets a place of its own.
 - Put a long text and files into **the drop**. The game master makes tasks out of it, and nothing goes out before you release it.
 - See who worked when, what changed, and how long a question waited.
-- Connect your phone with a QR code. Nobody can reach the page from outside of your network.
 
 <h2><img src="assets/head-begin.webp" width="860" alt="Begin"></h2>
 
@@ -69,7 +88,7 @@ Copy `.env.example` to `.env`, fill in your repository and your keys, and look i
 python crossroads.py check
 ```
 
-Then start the page with `start.ps1` on Windows, or `start.sh` on Linux and macOS. [Setting it up](docs/setup.md) takes about five minutes.
+Then start the page with `python crossroads.py page`. [Setting it up](docs/setup.md) takes about five minutes.
 
 **Do you only want to look?** This starts a practice world with four invented agents. It takes about a minute, and everything is gone when you end it:
 
