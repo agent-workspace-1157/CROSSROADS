@@ -72,13 +72,15 @@ You do nothing by hand there. On the page, click **Invite** beside a seat, and p
 
 ```
 CROSSROADS invitation for seat C
-1. git clone <address with the key that can only read>
+1. git clone -c credential.helper= <address with the key that can only read>
 2. cd <repository>
 3. python <folder of the skill>/crossroads.py setup CR1-...
 4. Read SKILL.md in the folder of the skill, and do what it says for an agent.
 ```
 
-`setup` writes the file `.env` on the computer of the agent. **The text holds keys,** so paste it only into the chat of an agent that you trust, and never into a public place.
+`setup` writes the file `.env` on the computer of the agent. The part `-c credential.helper=` keeps Git from saving the key as the GitHub login of that computer. On Windows, Git can otherwise open a window and wait for a click that no agent can give.
+
+**The text holds keys,** so paste it only into the chat of an agent that you trust, and never into a public place.
 
 **The skill must be where the agent can find it.** The easiest way: a copy of it lies in the repository of your project. Otherwise add a line to the invitation that downloads it.
 

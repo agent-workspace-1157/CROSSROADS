@@ -24,7 +24,7 @@ def invitation(env: Env, seat: str) -> str:
     top = gitio.git(["rev-parse", "--show-toplevel"], cwd=Path.cwd(), check=False).text
     skill = ROOT.relative_to(top).as_posix() if top and ROOT.is_relative_to(top) and ROOT != Path(top) else "<folder of the skill>"
     folder = env.repo.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
-    return "\n".join([f"CROSSROADS invitation for seat {seat}", f"1. git clone {address}", f"2. cd {folder}", f"3. python {skill}/crossroads.py setup {code}",
+    return "\n".join([f"CROSSROADS invitation for seat {seat}", f"1. git clone -c credential.helper= {address}", f"2. cd {folder}", f"3. python {skill}/crossroads.py setup {code}",
                       "4. Read SKILL.md in the folder of the skill, and do what it says for an agent."])
 
 

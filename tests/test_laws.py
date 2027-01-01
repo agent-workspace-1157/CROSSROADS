@@ -99,7 +99,9 @@ class Laws(unittest.TestCase):
 
     def testK4_setup_never_overwrites(self) -> None:
         file = self.w.place / ".env"
-        code = setup.invitation(Env(str(self.w.far), "main", "master"), "C").split("setup ")[1].split("\n")[0]
+        text = setup.invitation(Env(str(self.w.far), "main", "master"), "C")
+        self.assertIn("git clone -c credential.helper= ", text, "the clone must never save the key as the login of the computer")
+        code = text.split("setup ")[1].split("\n")[0]
         with mock.patch.object(setup, "ENV_FILE", file):
             file.write_text("CROSSROADS_REPO=else\n")
             self.assertRaises(Refused, setup.setup, code)
