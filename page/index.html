@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSSROADS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 7l18 18M25 7L7 25' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/page/look.css">
+<link rel="preload" href="/page/font/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/page/js/main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <radialGradient id="iron" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#8d8f92"/><stop offset=".45" stop-color="#4b4d51"/><stop offset="1" stop-color="#1b1c1f"/></radialGradient>
+  <radialGradient id="wax" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#c4483c"/><stop offset=".5" stop-color="#96241c"/><stop offset="1" stop-color="#5e110d"/></radialGradient>
+  <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.7"/></filter>
+  <symbol id="nail" viewBox="-15 -15 30 30"><ellipse cx="2.2" cy="4.2" rx="8.6" ry="7.8" opacity=".38" filter="url(#soft2)"/><path d="M-6.6-5.2L-1.4-7.4L5.4-6.3L7.5-.8L6 5.5L.6 7.3L-5.6 6L-7.6.6Z" fill="url(#iron)"/><path d="M-6.6-5.2L-1.4-7.4L5.4-6.3L2.6-2.3L-2.6-2Z" fill="#fff" opacity=".42"/><path d="M5.4-6.3L7.5-.8L6 5.5L2.5 2.4L2.6-2.3Z" opacity=".16"/><path d="M6 5.5L.6 7.3L-5.6 6L-2.4 2.3L2.5 2.4Z" opacity=".42"/><path d="M-6.6-5.2L-2.6-2L-2.4 2.3L-5.6 6L-7.6.6Z" fill="#fff" opacity=".12"/></symbol>
+  <symbol id="seal" viewBox="-20 -20 40 40"><path d="M1-17C7-18 9-13 13-12C18-10 16-4 17 0C18 5 14 8 12 12C9 17 4 15 0 17C-5 18-8 14-12 12C-17 10-16 4-17 0C-18-5-14-8-12-12C-9-16-4-15 1-17Z" fill="#000" opacity=".3" transform="translate(1.4 2.6)" filter="url(#soft2)"/><path d="M1-17C7-18 9-13 13-12C18-10 16-4 17 0C18 5 14 8 12 12C9 17 4 15 0 17C-5 18-8 14-12 12C-17 10-16 4-17 0C-18-5-14-8-12-12C-9-16-4-15 1-17Z" fill="url(#wax)"/><circle r="10.6" fill="none" stroke="#4c0d0a" stroke-width="1.4"/><circle r="10.6" fill="none" stroke="#e58c80" stroke-width=".7" transform="translate(.5 .7)" opacity=".7"/><path d="M-5-5L5 5M5-5L-5 5" stroke="#4c0d0a" stroke-width="2.4" stroke-linecap="round"/><path d="M-4.4-4L5.6 6M5.6-4L-4.4 6" stroke="#e58c80" stroke-width=".7" stroke-linecap="round" opacity=".6"/></symbol>
+</defs></svg>
+<header id="top">
+  <button id="name" aria-label="CROSSROADS, to the front page"><img src="/page/art/logo.png" alt="" height="116" width="420"></button>
+  <p id="line" role="status"></p>
+  <nav id="ways" aria-label="Pages"></nav>
+</header>
+<main id="front">
+  <section id="left" class="pane" aria-label="Topics"><div id="tabs" role="tablist"></div><div id="boards" tabindex="-1"></div></section>
+  <section id="right" class="pane" aria-label="Talk"></section>
+  <nav id="bar" class="pane" aria-label="Channels"></nav>
+</main>
+<main id="page" class="pane" hidden></main>
+<div id="says" aria-live="polite"></div>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{reader}, the question {question} of {asker} waits for you since {minutes} minutes: "{first}" `look {question}`, then `answer {question} "..."`. When you do not know it, say so. That is an answer too.

@@ -1,0 +1,1 @@
+Meeting: {about}. **Everybody, in one line each:** what you work on, what is left, and if you can give something away. {master} shares the work out anew. After {minutes} minutes, it goes on without the silent ones.

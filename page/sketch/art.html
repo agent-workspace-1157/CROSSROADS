@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>bakes the materials of the page into pictures</title>
+<style>@font-face{font-family:UI;src:url(HankenGrotesk.woff2);font-weight:400 800}</style><body><script src="materials.js"></script><script>
+"use strict";
+const out = {}, make = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+const keep = (name, c, kind = "image/webp", q = 0.9) => out[name] = c.toDataURL(kind, q);
+/** A sign cut into the white field with a knife: a groove with walls, uneven edges, and ink only at its bottom. */
+function carvedSign(d, size, seed, scale) {
+  const n = size * scale, mask = make(n, n), k = mask.getContext("2d"), luck = luckOf(seed), p = new Path2D(d);
+  k.scale(n / 32, n / 32); k.translate(16, 16); k.rotate(0.66); k.translate(-14.6, -16); k.lineCap = "round"; k.lineJoin = "round";
+  for (let i = 0; i < 4; i++) { k.save(); k.translate((luck() - 0.5) * 0.5, (luck() - 0.5) * 0.5); k.rotate((luck() - 0.5) * 0.022); k.lineWidth = 2.15 + luck() * 0.5; k.stroke(p); k.restore(); } // several cuts, never exactly on each other
+  const A = k.getImageData(0, 0, n, n).data, solid = (x, y) => x >= 0 && y >= 0 && x < n && y < n && A[((y | 0) * n + (x | 0)) * 4 + 3] > 120;
+  // How far each point is from the edge of the cut: this is the depth of the groove.
+  const far = new Float32Array(n * n), reach = Math.ceil(1.4 * n / 32);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if (!solid(x, y)) continue; let m = reach; for (let b = -reach; b <= reach; b++) for (let a = -reach; a <= reach; a++) { const r = Math.hypot(a, b); if (r < m && !solid(x + a, y + b)) m = r; } far[y * n + x] = m / reach; }
+  const depth = (x, y) => { const at = far[clamp(y, 0, n - 1) * n + clamp(x, 0, n - 1)]; return at <= 0 ? 0 : at ** 0.85 * (0.86 + 0.28 * noise(x * 0.06 + seed, y * 0.06)); };
+  const c = make(n, n), ctx = c.getContext("2d"), image = ctx.createImageData(n, n), data = image.data;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const at = (y * n + x) * 4, d0 = depth(x, y), gx = depth(x + 1, y) - depth(x - 1, y), gy = depth(x, y + 1) - depth(x, y - 1), lit = -(0.6 * gx + 0.8 * gy) * 7;
+    if (far[y * n + x] > 0) {
+      const wall = clamp(228 - 84 * d0 + 150 * lit + 10 * (noise(x * 0.2, y * 0.2) - 0.5), 70, 255), ink = smooth(0.6, 0.84, d0 + 0.16 * (noise(x * 0.11 + 3, y * 0.11) - 0.5)); // the ink ran down and lies at the bottom
+      [0, 1, 2].forEach(i => data[at + i] = wall * [1, 0.985, 0.955][i] * (1 - ink) + [14, 12, 11][i] * ink + 20 * ink * Math.max(0, lit)); data[at + 3] = 255;
+    } else { // the edge that was pressed up: light below right, a little shade above left
+      let near = 0, up = 0; for (let r = 1; r <= scale * 1.1; r++) { if (solid(x - r * 0.6, y - r * 0.8)) near = Math.max(near, 1 - r / (scale * 1.3)); if (solid(x + r * 0.6, y + r * 0.8)) up = Math.max(up, 1 - r / (scale * 1.3)); }
+      const v = near > up ? 255 : 120; data[at] = data[at + 1] = data[at + 2] = v; data[at + 3] = near > up ? 255 * near : 90 * up;
+    }
+  }
+  ctx.putImageData(image, 0, 0); return c;
+}
+/** The logo with its cracks on nothing. */
+async function logo(scale) {
+  await document.fonts.load("800 46px UI"); const size = 48, base = 68, mid = base - size * 0.352, style = `font:800 ${size}px UI;letter-spacing:.5px`;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); document.body.append(svg);
+  const wide = w => { svg.innerHTML = `<text style="${style}">${w}</text>`; return svg.firstChild.getComputedTextLength(); };
+  const big = size * 1.42, x0 = 6, a = wide("CR") + 2, o = wide("O"), O = o * big / size, b = wide("SSR") + 5, x1 = x0 + a + O / 2 + 2, start = x0 + a + O + 8, x2 = start + b + o / 2, px = x2 + 2, py = mid - 7, W = Math.ceil(start + o + b + 7 + wide("ADS") + 8), H = 116;
+  const lean = { lean: 36, swing: 0, roll: 0, thick: 0.115, far: [4, 9], near: 2.1, tall: 1.06 }, tied = tiedO(x1, mid - 1, big * 1.06, 700, "dark", 1, 4.3, lean);
+  const font = await (await fetch("HankenGrotesk.woff2").catch(() => ({ arrayBuffer: () => null }))).arrayBuffer?.() ?? null;
+  const inner = `<defs>${ropeDefs}<radialGradient id="iron" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#8d8f92"/><stop offset=".45" stop-color="#4b4d51"/><stop offset="1" stop-color="#1b1c1f"/></radialGradient><filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.7"/></filter><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#2a2b2e"/><stop offset=".3" stop-color="#c9ccd0"/><stop offset=".48" stop-color="#7d8085"/><stop offset="1" stop-color="#1d1e20"/></linearGradient><filter id="drop3" x="-60%" y="-60%" width="240%" height="240%"><feGaussianBlur stdDeviation="2"/></filter></defs>
+   <g style="${style}"><text x="${x0}" y="${base}">CR</text><text x="${start}" y="${base}">SSR</text><text x="${start + o + b + 7}" y="${base}">ADS</text></g>${tied.svg}${pipeO(x2 + 0.5, mid + 7.5, size * 0.327, size * 0.041, { ...lean, lean: 0, far: [4, 6] })}
+   <g transform="translate(${px} ${py + 2}) rotate(19) scale(1.12)"><path d="M3 2L10 -24L18 -22L7 4Z" opacity=".3" filter="url(#drop3)"/><path d="M-1.6 1L-6.4 -25L6.4 -25L1.6 1Q0 2.6 -1.6 1Z" fill="url(#steel)"/><path d="M-9 -30.5Q0 -35 9 -30.5L8 -24.4Q0 -21.4 -8 -24.4Z" fill="url(#steel)"/><ellipse cy="-30.6" rx="9" ry="3.1" fill="#b9bcc0"/><ellipse cx="-1" cy="-31" rx="6" ry="1.7" fill="#eceeef"/></g>`;
+  svg.remove();
+  const words = document.querySelector("#logo"); words.style.cssText = `position:fixed;left:0;top:0;width:${W}px;height:${H}px`; // this one is taken as a screenshot, because a font inside of a picture is not loaded
+  words.innerHTML = `<canvas width="${W * 3}" height="${(H) * 3}" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px"></canvas><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:0;top:0;overflow:visible">${inner.replaceAll('y="', 'y="')}</svg>`;
+  const ctx = words.firstChild.getContext("2d"); ctx.scale(3, 3); crack(ctx, px, py, 62, 4, 1); tied.spots.forEach(([p, q], i) => crack(ctx, p, q, 17, 21 + i, 0.9));
+  out.logoSize = `${W}x${H}`;
+}
+(async () => {
+  const what = new URLSearchParams(location.search).get("what");
+  if (what === "logo") { const d = document.createElement("div"); d.id = "logo"; document.body.style.margin = 0; document.body.append(d); await logo(3); document.title = out.logoSize; return; }
+  if (what === "wood") { const c = make(8, 8); board(c, 760, 900, 3, "brown", 2, () => {}, null); const inner = make(1400, 1680); inner.getContext("2d").drawImage(c, -60, -60); keep("wood.webp", inner, "image/webp", 0.86); }
+  if (what === "paper") { const c = make(8, 8); paper(c, 640, 420, 5, 2); keep("paper.webp", c); }
+  if (what === "small") {
+    const sun = make(8, 8); sunlight(sun, 1680, 1050, 1); keep("sun.webp", sun, "image/webp", 0.92);
+    for (let i = 0; i < 6; i++) { const c = make(560, 560), k = c.getContext("2d"); k.scale(2, 2); crack(k, 140, 140, 104 + 14 * (i % 3), i * 7 + 2, 1); keep(`crack${i}.webp`, c); }
+    keep("clip.webp", carvedSign("M20.2 10V21.5a5.6 5.6 0 0 1-11.2 0V9a3.8 3.8 0 0 1 7.6 0V20.5a1.9 1.9 0 0 1-3.8 0V11.5", 36, 5, 8), "image/webp", 0.95);
+  }
+  const pre = document.createElement("pre"); pre.id = "out"; pre.textContent = JSON.stringify(out); document.body.append(pre);
+})();
+</script></body>

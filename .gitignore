@@ -1,0 +1,12 @@
+# The keys of this computer. They never leave it.
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+.mypy_cache/
+
+# Only for the one who builds on this computer
+/.claude/
+
