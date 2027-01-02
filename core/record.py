@@ -102,7 +102,7 @@ class Hall:
 
     def begin(self) -> None:
         """A new writer for this seat on this computer."""
-        for name in ("gone", "busyUntil", "busyWith", "dirtySince", "saved", "doing"):
+        for name in ("gone", "busyUntil", "busyWith", "dirtySince", "saved", "doing", "taskRef", "taskPushed"):
             self.put(**{name: None})
         self.put(writer=writer_name(self.seat), active=time.time(), lastCommand=time.time())
 

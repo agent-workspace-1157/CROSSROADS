@@ -277,6 +277,14 @@ class Laws(unittest.TestCase):
         self.assertEqual(before, self.far_log(writer))
         self.assertEqual("the last words", self.w.show("a.txt", f"refs/crossroads/save/{writer}"))
 
+    def testS5_a_seat_that_left_with_a_task_joins_again(self) -> None:
+        _, a, _ = self.worker()
+        a.write("a.txt", "new\n")
+        a.do("step", "1", "done")
+        a.do("leave")
+        a.do("join", "A")
+        self.assertEqual(a.hall.writer, json.loads(git(self.w.far, "show", "refs/crossroads/seat/A:seat.json"))["writer"])
+
     def testS8_nobody_speaks_as_somebody_above(self) -> None:
         m, a = master_of(self.w), Desk(self.w, "a", "A")
         self.assertIn("not for agents", Desk(self.w, "x").refused("join", "master"))

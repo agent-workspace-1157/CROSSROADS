@@ -1,5 +1,9 @@
 # Changes
 
+## Next
+
+- Repaired: a seat that left with a task in work can join again on the same computer.
+
 ## 1.1.0 (2027-01-02)
 
 - New command `update`: it brings the newest main version into the folder of a task in the middle of the work.
