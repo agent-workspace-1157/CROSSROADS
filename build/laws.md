@@ -90,6 +90,7 @@ What must always hold. **The 50 laws with a bold number have a test that fails w
 | **D4** | `deliver` is refused while a notice, or something addressed to this seat, is unread |
 | D5 | A proof that takes too long is ended with all its children, and counts as failed |
 | D6 | The owner can overrule everything, and everybody concerned is told |
+| **D7** | `update` brings the newest main version into the folder of a task and changes nothing else: no delivery, no proof, no event. It is refused while something is not committed |
 
 ## B. The bell
 

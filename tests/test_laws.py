@@ -638,6 +638,49 @@ class Laws(unittest.TestCase):
         m.hall.send()
         a.do("deliver")
 
+    def testD7_update_brings_the_main_version_and_nothing_else(self) -> None:
+        _, a, t = self.worker("a.txt n.txt", steps=2)
+        first = self.w.place / "first"
+
+        def others(name: str, text: str) -> None:
+            (first / name).write_text(text)
+            git(first, "add", name)
+            git(first, "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-qm", name)
+            git(first, "push", "-q", "origin", "HEAD:main")
+
+        def events() -> int:
+            return int(a.hall.outbox.execute("SELECT count(*) FROM events").fetchone()[0])
+        before = events()
+        self.assertIn("already", a.do("update"))
+        others("kit.txt", "the kit\n")
+        a.write("a.txt", "mine\n")
+        said = a.refused("update")
+        self.assertIn("Not committed yet: a.txt", said)
+        self.assertIn("then: update", said)
+        self.assertFalse((a.folder / "kit.txt").exists())
+        a.do("step", "note", "half of it")
+        self.assertIn("1 commits, 1 files (kit.txt)", a.do("update"))
+        self.assertEqual("the kit\n", (a.folder / "kit.txt").read_text())
+        self.assertIn("already", a.do("update"))
+        self.assertEqual((before, {}), (events(), a.hall.load().deliveries))
+        a.write("n.txt", "after it\n")
+        a.do("step", "1", "a step directly after update")
+        others("a.txt", "theirs\n")
+        said = a.refused("update")
+        self.assertIn("a.txt", said)
+        self.assertIn("then: update", said)
+        self.assertNotIn("deliver", said)
+        self.assertIn("Not committed yet", a.refused("update"))
+        a.write("a.txt", "mine and theirs\n")
+        a.do("step", "2", "joined the main version")
+        self.assertIn("already", a.do("update"))
+        name = name_in(a.do("deliver"), "D")
+        a.hall.sync()
+        d = a.hall.load().deliveries[name]
+        self.assertEqual(("waits", ["a.txt", "n.txt"]), (d.state, sorted(f["file"] for f in d.files)))
+        Desk(self.w, "b", "B").do("confirm", name, "yes", SENTENCE)
+        self.assertEqual(("mine and theirs", "the kit", "after it"), tuple(self.w.show(f) for f in ("a.txt", "kit.txt", "n.txt")))
+
     # --- B
 
     def testB1_it_rings_everywhere(self) -> None:
