@@ -3,6 +3,7 @@
 ## Next
 
 - Repaired: a seat that left with a task in work can join again on the same computer.
+- Repaired: a Git hook of the program never calls itself, also after `outbox.db` was lost. Before, each commit could hang.
 
 ## 1.1.0 (2027-01-02)
 

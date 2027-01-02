@@ -460,11 +460,17 @@ def old_hooks(clone: Path) -> str | None:
 def hands_off(hall: Hall, clone: Path) -> None:
     """Nobody but the program commits and pushes in this clone (W6). The hooks of the user are still called."""
     place = hall.home / "bell" / "hooks"
-    if hall.outbox.execute("SELECT 1 FROM clones WHERE path=?", (str(clone),)).fetchone():
+
+    def own(path: str | None) -> bool:
+        return bool(path) and place.resolve() in Path(str(path)).resolve().parents
+    row = hall.outbox.execute("SELECT hooks FROM clones WHERE path=?", (str(clone),)).fetchone()
+    if row and not own(row[0]):
         return
     before = old_hooks(clone)
-    hall.outbox.execute("INSERT OR IGNORE INTO clones VALUES(?,?)", (str(clone), before))
     usual = Path(git(["rev-parse", "--path-format=absolute", "--git-path", "hooks"], cwd=clone).text)
+    if own(str(usual)):  # The outbox was lost after `join`. A hook must never call itself.
+        before, usual = None, Path(git(["rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=clone).text) / "hooks"
+    hall.outbox.execute("INSERT OR REPLACE INTO clones VALUES(?,?)", (str(clone), before))
     place = place / usual_name(clone)
     place.mkdir(parents=True, exist_ok=True)
     others = [p.name for p in usual.iterdir() if p.is_file() and not p.name.endswith(".sample")] if usual.is_dir() else []

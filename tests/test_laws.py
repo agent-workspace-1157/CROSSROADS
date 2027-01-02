@@ -526,6 +526,21 @@ class Laws(unittest.TestCase):
         self.assertEqual(before, (git(a.clone, "config", "--local", "--list"), git(a.clone, "worktree", "list")))
         git(a.clone, "commit", "--allow-empty", "-m", "by hand")
 
+    def testW6_a_hook_never_calls_itself(self) -> None:
+        a = Desk(self.w, "b")
+        hook = a.clone / ".git" / "hooks" / "pre-commit"
+        hook.write_text("#!/bin/sh\nexit 0\n", newline="\n")
+        a.do("join", "B")
+        own = Path(work.old_hooks(a.clone) or "")
+        for lost in ("DELETE FROM clones", f"UPDATE clones SET hooks='{own.as_posix()}'"):  # The second one is what an older version left behind.
+            a.hall.outbox.execute(lost)
+            work.hands_off(a.hall, a.clone)
+            for made in own.iterdir():
+                self.assertNotIn(own.as_posix(), made.read_text(encoding="utf-8"), "the hook calls itself")
+            self.assertIn(hook.as_posix(), (own / "pre-commit").read_text(encoding="utf-8"))
+        a.do("leave")
+        self.assertIsNone(work.old_hooks(a.clone))
+
     def testW8_save_works_when_everything_is_broken(self) -> None:
         m, a, _ = self.worker()
         a.write("a.txt", "mine\n")
