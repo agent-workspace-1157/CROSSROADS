@@ -1,8 +1,9 @@
 # Changes
 
-## Not released yet
+## 1.1.0 (2027-01-02)
 
-- A confirmed delivery comes into the main version at once. Its proof is repeated only when somebody else changed one of its files in the meantime, and no longer after each change of the main version.
+- New command `update`: it brings the newest main version into the folder of a task in the middle of the work.
+- A confirmed delivery comes into the main version at once. Its proof is repeated only when somebody else changed one of its files in the meantime, and no longer after each change of the main version. So two changes in different files that do not fit together are found only by the next proof.
 
 ## 1.0.0 (2027-01-01)
 
