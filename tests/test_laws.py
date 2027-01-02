@@ -337,6 +337,15 @@ class Laws(unittest.TestCase):
             work.claim(a.hall, big)
         self.assertIn(small, b.refused("claim", big))
 
+    def testT3_the_word_of_the_master_goes_first(self) -> None:
+        m = master_of(self.w)
+        big, small = task_of(m, "a.txt", agents=3), task_of(m, "b.txt")
+        a, b, c = (Desk(self.w, s, s) for s in "ABC")
+        a.do("claim", big)
+        m.do("give", big, "B")
+        b.do("claim", big)
+        self.assertIn(small, c.refused("claim", big))
+
     def testT9_the_next_one_gets_the_work(self) -> None:
         m = master_of(self.w)
         t, a, b = task_of(m, "a.txt n.txt"), Desk(self.w, "a", "A"), Desk(self.w, "b", "B")

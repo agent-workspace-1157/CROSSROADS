@@ -2,6 +2,7 @@
 
 ## Next
 
+- Repaired: a seat can claim a task that the game master gave to it, also when the task has an agent already and another task has none.
 - Repaired: a seat that left with a task in work can join again on the same computer.
 - Repaired: a Git hook of the program never calls itself, also after `outbox.db` was lost. Before, each commit could hang.
 

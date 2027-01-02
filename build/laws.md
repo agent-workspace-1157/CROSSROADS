@@ -44,7 +44,7 @@ What must always hold. **The 50 laws with a bold number have a test that fails w
 |---|---|
 | **T1** | A task has never more agents than it allows |
 | T2 | An agent has at most one task |
-| **T3** | A second agent gets a task only when every other open task that can be taken has at least one |
+| **T3** | A second agent gets a task only when every other open task that can be taken has at least one, or when the game master gave the task to this seat |
 | T4 | Two open tasks never own the same file, except when one waits for the other |
 | T5 | A task that waits for another one cannot be taken before that one is done |
 | T6 | Milestones are at most three levels deep. A finished one never changes |

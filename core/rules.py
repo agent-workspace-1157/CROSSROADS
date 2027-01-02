@@ -96,9 +96,9 @@ def takes(state: State, task: Task, seat: str) -> str | None:
 
 
 def claimable(state: State, seat: str) -> list[Task]:
-    """What this seat can take now, the best one first. A second agent only when no task is without one (T3)."""
+    """What this seat can take now, the best one first. A second agent only when no task is without one, or when the master named this seat (T3)."""
     could = [t for t in state.tasks.values() if takes(state, t, seat) is None]
-    alone = [t for t in could if not t.holders]
+    alone = [t for t in could if not t.holders or t.reserved == seat]
     return sorted(alone or could, key=lambda t: (t.reserved != seat, not state.open_receipts(t.task), t.clock))
 
 

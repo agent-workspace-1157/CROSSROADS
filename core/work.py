@@ -83,7 +83,7 @@ def claim(hall: Hall, task_id: str) -> tuple[Task, Receipt | None]:
                 raise Refused(f"{task_id} was just taken by somebody else.", "tasks")
             begun = {name.split("/")[0] for name, (_, body, _) in hall.refs("claim").items() if body.get("receipt") not in state.receipts}
             alone = [t.task for t in rules.claimable(state, hall.seat) if not t.holders and t.task not in begun]
-            if task_id in begun and alone:  # Somebody took it a moment ago, and only the word about it is still on its way (T3).
+            if task_id in begun and alone and task.reserved != hall.seat:  # Somebody took it a moment ago, and only the word about it is still on its way (T3).
                 raise Refused(f"{task_id} was just taken by somebody else, and another task has nobody.", f"claim {alone[0]}")
             slot, receipt = free[0], hall.name("S", state)
             ref = f"{FAR}/claim/{task_id}/{slot}"
