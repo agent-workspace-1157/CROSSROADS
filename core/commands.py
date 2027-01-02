@@ -302,6 +302,9 @@ def c_read(hall: Hall, a: Args) -> Done:
         seen = [e for e in state.entries if state.sees(seat, e) and not e.gone and place in (None, e.place)]
         return Done("\n".join(view.entry(e) for e in seen[-int(again):]) or "Nothing stands there.")
     new = [e for e in state.unread(seat) if place in (None, e.place)]
+    if place and not new and state.finished(place):
+        old = [view.entry(e) for e in state.entries if e.place == place and state.sees(seat, e) and not e.gone]
+        return Done("\n".join([f"{place} is finished. Its last messages, and more with: read {place} --again 100", *old[-20:]]) if old else "Nothing stands there.")
     places = sorted({e.place for e in new}, key=lambda p: (p != "notices", not any(state.calls(seat, e) for e in new if e.place == p), p))
     rows, room, shown, own = list[str](), view.ROOM, 0, state.task_of(seat)
     for where in places:

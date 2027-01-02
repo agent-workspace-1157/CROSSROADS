@@ -552,7 +552,11 @@ class State:
 
     def sees(self, seat: str, e: Entry) -> bool:
         own = self.task_of(seat)
-        return e.place in OPEN_PLACES or seat in LEADS or bool(own and own.task == e.place) or self.in_room(seat, e.place) or self.calls(seat, e)
+        return e.place in OPEN_PLACES or seat in LEADS or bool(own and own.task == e.place) or self.in_room(seat, e.place) or self.calls(seat, e) or self.finished(e.place) and seat in self.tasks[e.place].workers
+
+    def finished(self, place: str) -> bool:
+        """Is this the chat of a task that is done, closed or removed? Then it is in no list (M8)."""
+        return place in self.tasks and self.tasks[place].state == "done"
 
     def in_room(self, seat: str, place: str) -> bool:
         return place in self.rooms and (seat in LEADS or named(seat, self.rooms[place]["with"]))
@@ -573,7 +577,7 @@ class State:
         return False
 
     def unread(self, seat: str) -> list[Entry]:
-        return [e for e in self.entries if not e.gone and (e.by != seat or e.role == "system") and self.sees(seat, e) and not self.is_read(seat, e)]
+        return [e for e in self.entries if not e.gone and (e.by != seat or e.role == "system") and self.sees(seat, e) and (self.calls(seat, e) or not self.finished(e.place)) and not self.is_read(seat, e)]
 
     def about(self, name: str) -> list[Entry]:
         """The talk about a topic, a task or a milestone (`T-7K2M/3`), and about everything below it."""

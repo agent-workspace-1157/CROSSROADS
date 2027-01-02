@@ -32,7 +32,7 @@ Everything for the first picture, without the texts of the messages:
         "milestones": [{"n": "3", "under": null, "text": "...", "state": "open", "by": null, "at": null, "sentence": null, "commit": null, "children": []}]}
      ]}
   ],
-  "places": [{"place": "general", "title": "General", "kind": "general", "unread": 4, "lastClock": 870, "last": "..."}],
+  "places": [{"place": "general", "title": "General", "kind": "general", "unread": 4, "lastClock": 870, "last": "...", "finished": false}],
   "questions": [{"question": "Q-9F2A", "by": "C", "to": "master", "text": "...", "pick": "...", "blocked": "task", "task": "T-7K2M", "milestone": null, "at": "...", "state": "open", "answers": []}],
   "deliveries": [{"delivery": "D-4XQ9", "task": "T-7K2M", "by": "C", "state": "waits", "at": "...", "proof": {"exit": 0, "seconds": 12.4, "last": "..."}, "files": [{"file": "src/a.py", "plus": 12, "minus": 3}], "confirmed": []}],
   "news": [{"id": "N-2C7D", "text": "...", "state": "asked", "by": "C", "at": "..."}],
@@ -45,7 +45,7 @@ Everything for the first picture, without the texts of the messages:
 | Field | Values |
 |---|---|
 | `seats[].state` | `working`, `quiet`, `lost`, `free`, `off`, `sorting` |
-| `places[].kind` | `notices`, `news`, `general`, `questions`, `group`, `meeting`. A meeting also has `with` and `until` |
+| `places[].kind` | `notices`, `news`, `general`, `questions`, `group`, `meeting`. A meeting also has `with` and `until`. `finished` is true for the group of a task that is done: the page shows it only below "Finished" |
 | `tasks[].state` | `open`, `hold`, `done` |
 | `milestones[].state` | `open`, `done`, `dropped`, `wait` |
 | `deliveries[].state` | `proving`, `waits`, `merging`, `merged`, `refused` |

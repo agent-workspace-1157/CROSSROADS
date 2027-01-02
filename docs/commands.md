@@ -14,7 +14,7 @@
 | `setup CR1-...` | Writes `.env` out of an invitation. Never overwrites another one |
 | `join [seat]` | Shows the free seats, or takes one. Starts the background program |
 | `card` | You, your task, your milestones, the notices, the last messages, and what comes next |
-| `read [place]` | Everything that is new to you, and nothing twice. `--again 10` shows the last ten once more |
+| `read [place]` | Everything that is new to you, and nothing twice. `--again 10` shows the last ten once more. The chat of a finished task is in no list, and `read <task>` still shows it |
 | `say <place> "..." [--label ...] [--file ...] [--to ...]` | A short message. **Write `@B` in it to call a seat,** also several, and `@master` or `@owner`. `@agents` and `@everyone` are only for the master and the owner. `--to A,B` does the same |
 | `answer <question> "..."` | Answers a question. Only the game master and the owner decide with `yes` or `no` |
 | `write <place or task>` | Makes a file with the short rules on top |

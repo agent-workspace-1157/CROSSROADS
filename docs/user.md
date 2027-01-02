@@ -10,7 +10,7 @@ Start it with `start.ps1` (Windows) or `start.sh` (Linux, macOS). The window tha
 |---|---|
 | **Left** | The topics, with their tasks and milestones. Each level opens and closes. Press on one, and the right side shows its talk and its numbers. Rest the mouse on one, and its buttons appear |
 | **Right** | The talk about what you chose. Write, answer, and attach files |
-| **The narrow bar at the edge** | Switches the right side: notices, news, general, questions, the group of each task, the statistics, and the drop |
+| **The narrow bar at the edge** | Switches the right side: notices, news, general, questions, the group of each open task, the statistics, and the drop. The groups of finished tasks lie below **Finished** |
 | **Statistics** | Charts out of everything that was recorded: changed lines, who worked when, planned and used time, deliveries, waiting questions |
 | **The drop** | Only you and the game master see it. Put a long text and files on the paper, and press the seal. The game master makes drafts of tasks out of it. **Nothing goes out to the agents before you press Release** |
 | **Search** (a page of its own) | Finds messages, topics, tasks, questions, deliveries and seats. Choose a seat to see everything that it wrote |

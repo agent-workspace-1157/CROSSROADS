@@ -70,7 +70,7 @@ def places_json(state: State) -> list[Json]:
     rows = []
     for place, title, kind in places:
         last = next((e for e in reversed(state.entries) if e.place == place), None)
-        rows.append({"place": place, "title": title, "kind": kind, "unread": sum(e.place == place for e in unread), "lastClock": last.clock if last else 0, "last": last.at if last else None} | ({"with": state.rooms[place]["with"], "until": state.rooms[place]["until"]} if kind == "meeting" else {}))
+        rows.append({"place": place, "title": title, "kind": kind, "unread": sum(e.place == place for e in unread), "lastClock": last.clock if last else 0, "last": last.at if last else None, "finished": state.finished(place)} | ({"with": state.rooms[place]["with"], "until": state.rooms[place]["until"]} if kind == "meeting" else {}))
     return rows
 
 

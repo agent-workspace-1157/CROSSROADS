@@ -64,6 +64,7 @@ What must always hold. **The 50 laws with a bold number have a test that fails w
 | **M5** | A question without a pick or without `--blocked` is refused |
 | M6 | News are written by the program, or accepted by the master or the owner |
 | M7 | A group belongs to the task. Whoever takes the task is in it, and sees what was written before |
+| M8 | The chat of a finished task is in no list, and nothing in it is new, except once for a reader whom it names. `read <task>` still shows it |
 
 ## W. Work
 

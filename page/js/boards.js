@@ -26,7 +26,7 @@ const cutTo = (text, font, room) => { pen.font = font; if (pen.measureText(text)
 const wrap = (text, font, room, most) => { pen.font = font; const out = [""]; for (const w of text.split(/\s+/)) { const t = (out.at(-1) + " " + w).trim(); if (pen.measureText(t).width > room && out.at(-1)) out.push(w); else out[out.length - 1] = t; } if (out.length > most) { out.length = most; out[most - 1] = cutTo(out[most - 1] + " …", font, room); } return out; };
 
 export const fresh = t => t.tasks.every(k => k.state === "open" && !k.seats.length && !k.usedMinutes && !k.milestones.some(m => m.state === "done"));
-export const over = t => t.state === "done" || (t.tasks.length > 0 && t.tasks.every(k => k.state === "done"));
+export const over = t => t.tasks.length ? t.tasks.every(k => k.state === "done") : t.state === "done";
 const kindOf = t => over(t) ? "done" : fresh(t) ? "new" : "now", TABS = [["now", "In progress"], ["new", "New"], ["done", "Finished"]];
 let tab = own.get("tab", "now"); const shut = new Set(own.get("shut", [])), opened = new Set(own.get("opened", []));
 const keep = () => { own.set("shut", [...shut]); own.set("opened", [...opened]); own.set("tab", tab); };
