@@ -851,6 +851,28 @@ def c_sort(hall: Hall, a: Args) -> Done:
     return sent(hall, texts[word], receipt.receipt)
 
 
+def all_committed(hall: Hall, task: Task, todo: str) -> Path:
+    """Refuses while something in the folder is not committed, or while a merge is open. Gives the folder."""
+    folder = work.folder_of(hall, task.task)
+    changed, missing = work.changes(folder)
+    if changed or missing or gitio.git(["rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=folder, check=False).text:
+        raise Refused(f"Not committed yet: {work.few([*changed, *missing]) or 'the joined main version'}", todo)
+    return folder
+
+
+def c_update(hall: Hall, a: Args) -> Done:
+    """The newest main version comes into the folder in the middle of the work. No delivery, no proof, and no word to others (D7)."""
+    task = own_task(hall, need(hall))
+    folder = all_committed(hall, task, 'step note "where you stand", then: update')
+    before = gitio.git(["rev-parse", "HEAD"], cwd=folder).text
+    commit, main = work.join_main(hall, task, "update")
+    commits = int(gitio.git(["rev-list", "--count", f"{before}..{main}"], cwd=folder).text)
+    if not commits:
+        return Done("Your folder has the newest main version already.")
+    files = gitio.git(["diff", "--name-only", "-z", before, commit], cwd=folder).names
+    return Done(f"The newest main version is in your folder: {commits} commits, {len(files)} files{' (' + work.few(files) + ')' if files else ''}.")
+
+
 def c_deliver(hall: Hall, a: Args) -> Done:
     state = need(hall)
     task = own_task(hall, state)
@@ -859,10 +881,7 @@ def c_deliver(hall: Hall, a: Args) -> Done:
         raise Refused(f"{len(waiting)} unread things are for you: {waiting[0].by}: {waiting[0].text[:150]}", "read, then: deliver")
     if task.state == "hold":
         raise Refused(f"The task is on hold: {task.reason}", "tasks")
-    folder = work.folder_of(hall, task.task)
-    changed, missing = work.changes(folder)
-    if changed or missing or gitio.git(["rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=folder, check=False).text:
-        raise Refused(f"Not committed yet: {work.few([*changed, *missing]) or 'the joined main version'}", 'step <n> "what was done", then: deliver')
+    all_committed(hall, task, 'step <n> "what was done", then: deliver')
     under_way = next((d for d in state.deliveries.values() if d.task == task.task and d.by == hall.seat and d.state == "merging"), None)
     if under_way:
         raise Refused(f"{under_way.delivery} is on its way into the main version at this moment.", "wait, and read")

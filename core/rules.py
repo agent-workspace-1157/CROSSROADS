@@ -14,7 +14,7 @@ REASONS = ("rule", "moved", "closed", "danger")
 ALWAYS = ("step", "save", "read", "card", "busy", "leave", "wait", "help", "check", "join")
 WHILE_SORTING = ("card", "read", "sort", "save", "wait", "help", "check")
 LEAD_ONLY = ("box", "topic", "change", "notice", "time", "split", "hold", "go", "free", "seat", "invite", "meeting", "remove", "set", "page", "task", "milestone", "overrule", "sendback")
-AGENT_ONLY = ("claim", "back", "step", "busy", "ask", "keep", "deliver")
+AGENT_ONLY = ("claim", "back", "step", "busy", "ask", "keep", "update", "deliver")
 
 
 @dataclass(frozen=True)

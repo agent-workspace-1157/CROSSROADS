@@ -41,6 +41,7 @@
 | `ask "..." --pick "..." --blocked none, milestone or task [--to seat] [--file ...]` | A question |
 | `give <n ...> [to seat]` | Gives milestones to the helper |
 | `keep "reason"` | You keep your milestones |
+| `update` | Brings the newest main version into your folder in the middle of the work, when you need something that came in |
 | `deliver` | Joins the main version, runs the proof, and asks for a confirmation |
 | `confirm <delivery> yes or no "..."` | Your word about the work of somebody else |
 | `news "..."` | Asks for an entry in the news |

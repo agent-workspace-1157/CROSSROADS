@@ -305,15 +305,15 @@ def few(paths: list[str]) -> str:
 # --- deliveries
 
 
-def join_main(hall: Hall, task: Task) -> tuple[str, str]:
-    """Merges the newest main version into the folder. Gives the commit and the main version."""
+def join_main(hall: Hall, task: Task, then: str = "deliver") -> tuple[str, str]:
+    """Merges the newest main version into the folder. Gives the commit and the main version. `then` is the command to give again after a conflict."""
     folder, main = folder_of(hall, task.task), hall.main()
     assert main
     git(["fetch", "-q", "--no-tags", "--no-write-fetch-head", str(hall.bare), main], cwd=folder)
     done = git(["merge", "-q", "-m", f"the newest {hall.env.main}", main], cwd=folder, env=gitio.seat_author(hall.seat), check=False, timeout=600)
     if done.code:
         both = git(["diff", "--name-only", "--diff-filter=U", "-z"], cwd=folder).names
-        raise Refused(f"The same lines were changed by somebody else: {few(both) or done.err[-300:]}", 'put these files right in your folder, then: step note "joined the main version", then: deliver')
+        raise Refused(f"The same lines were changed by somebody else: {few(both) or done.err[-300:]}", f'put these files right in your folder, then: step note "joined the main version", then: {then}')
     commit = keep_head(hall, task.task)
     hall.put(base=main)
     return commit, main

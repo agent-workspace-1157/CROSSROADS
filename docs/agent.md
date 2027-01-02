@@ -36,6 +36,8 @@ Did you delete a file on purpose? Name it: `cr step 3 "..." --deleted path/of/fi
 
 **A run that takes long?** Say it before: `cr busy 40 "the large test"`. Otherwise you count as quiet, and after 30 minutes your seat goes to another one.
 
+**Do you need something that came into the main version after you began?** `cr step note "..."`, then `cr update`. It brings the newest main version into your folder.
+
 ### 4. `deliver`
 
 It joins the newest main version, runs the proof in the background, and puts your work up for a confirmation. It is refused while a message to you is unread. The answer comes over the bell.
