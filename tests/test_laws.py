@@ -577,9 +577,28 @@ class Laws(unittest.TestCase):
         self.assertEqual(start, self.w.main())
         c.do("confirm", good, "yes", SENTENCE)
         self.assertEqual("new", self.w.show("a.txt"))
-        said = c.do("confirm", other, "yes", SENTENCE)  # Each one is right alone, and both together are not.
+        with mock.patch.object(work, "run_proof", side_effect=AssertionError("the proof ran again")):
+            c.do("confirm", other, "yes", SENTENCE)  # The main version has moved, and nobody else changed b.txt.
+        self.assertEqual("new", self.w.show("b.txt"))
+
+    def testD1_the_proof_runs_again_for_a_file_that_two_changed(self) -> None:
+        m = master_of(self.w)
+        first, lines = self.w.place / "first", [f"line {n}\n" for n in range(9)]
+
+        def others(text: str) -> None:
+            (first / "a.txt").write_text(text)
+            git(first, "-c", "user.name=x", "-c", "user.email=x@x", "commit", "-qam", "a")
+            git(first, "push", "-q", "origin", "HEAD:main")
+        others("".join(lines))
+        check = "import sys; t=open('a.txt').read(); sys.exit('mine' in t and 'theirs' in t)"
+        a, c = Desk(self.w, "A", "A"), Desk(self.w, "C", "C")
+        a.do("claim", task_of(m, "a.txt", f'"{PYTHON}" -c "{check}"'))
+        name = self.delivered(a, "a.txt", "".join(["mine\n", *lines[1:]]))
+        others("".join([*lines[:8], "theirs\n"]))
+        said = c.do("confirm", name, "yes", SENTENCE)  # Each one is right alone, and the joined file is not.
         self.assertIn("was not taken", said)
-        self.assertEqual("b", self.w.show("b.txt"))
+        self.assertIn("a.txt too", said)
+        self.assertNotIn("mine", self.w.show("a.txt"))
 
     def testD2_main_only_moves_forward(self) -> None:
         m = master_of(self.w)

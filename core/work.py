@@ -432,16 +432,21 @@ def merge(hall: Hall, d: Delivery, title: str, sentence: str) -> tuple[str, str]
 
 
 def merge_apart(hall: Hall, d: Delivery, task: Task, main: str, limit: float) -> tuple[str, str]:
-    """The main version has moved: merge in a folder of its own, and run the proof again on exactly this state."""
+    """The main version has moved: merge in a folder of its own. The proof of the delivery counts. Only when somebody else
+    changed a file that this delivery changes too, the joined file was never proven, and the proof runs again (D1)."""
     with Clean(hall, "merge", main) as folder:
         done = git(["merge", "-q", "--no-commit", "--no-ff", d.commit], cwd=folder, env=gitio.seat_author(hall.seat), check=False, timeout=600)
         if done.code:
             both = git(["diff", "--name-only", "--diff-filter=U", "-z"], cwd=folder).names
             return "", f"the same lines were changed by somebody else: {few(both) or done.err[-300:]}"
         tree = git(["write-tree"], cwd=folder).text
+        base = git(["merge-base", main, d.commit], cwd=hall.bare).text
+        theirs, mine = (set(git(["diff", "--name-only", "--no-renames", "-z", base, end], cwd=hall.bare).names) for end in (main, d.commit))
+        if not theirs & mine:
+            return tree, ""
         proof = run_proof(folder, task.proof, limit)
         if proof["exit"]:
-            return "", f"the main version has moved, and the proof ended with {proof['exit']} there:\n{clean_proof(proof['last'], hall)}"
+            return "", f"somebody else changed {few(sorted(theirs & mine))} too, and the proof ended with {proof['exit']} there:\n{clean_proof(proof['last'], hall)}"
     return tree, ""
 
 

@@ -128,7 +128,7 @@ SQLite in `state.db`. Tables for seats, writers, topics, tasks, milestones, plac
 4. Exit 0: event `delivery`, state "waits". Otherwise the text `refused.md` with the last 20 lines.
 
 **`confirm yes`** needs a sentence with at least 40 signs. The program of the one who confirms does the merge:
-1. Fetch the main version. Has it moved since the delivery? Then merge in a folder of its own and run the proof again.
+1. Fetch the main version. Has it moved since the delivery? Then merge in a folder of its own. The proof runs again only when the main version changed a file that this delivery changes too.
 2. Push the merge commit to the main version, without force. When the remote refuses because somebody was faster, begin again at 1, at most five times.
 3. Event `merged`. The message of the merge commit: title of the task, delivery, seats, sentence.
 4. All milestones done and all deliveries merged: the task is done, a news entry is written, the claim and the references of the task go away.

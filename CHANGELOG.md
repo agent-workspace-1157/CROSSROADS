@@ -1,5 +1,9 @@
 # Changes
 
+## Not released yet
+
+- A confirmed delivery comes into the main version at once. Its proof is repeated only when somebody else changed one of its files in the meantime, and no longer after each change of the main version.
+
 ## 1.0.0 (2027-01-01)
 
 The first public version.

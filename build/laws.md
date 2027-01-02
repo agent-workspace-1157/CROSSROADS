@@ -84,7 +84,7 @@ What must always hold. **The 50 laws with a bold number have a test that fails w
 
 | # | Law |
 |---|---|
-| **D1** | Nothing comes into the main version without a proof that ended with 0 on exactly the state that is merged, and without a yes of somebody who wrote no step of it |
+| **D1** | Nothing comes into the main version without a proof of the delivery that ended with 0, and without a yes of somebody who wrote no step of it. The merge repeats the proof only when somebody else changed a file of this delivery in the meantime |
 | **D2** | The main version only moves forward. No force, never |
 | **D3** | A merge never takes back what somebody else has brought in |
 | **D4** | `deliver` is refused while a notice, or something addressed to this seat, is unread |
