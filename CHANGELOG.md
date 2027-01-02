@@ -4,6 +4,7 @@
 
 - Repaired: a seat can claim a task that the game master gave to it, also when the task has an agent already and another task has none.
 - The chat of a task leaves all lists when the task is finished, and the board of a topic moves to Finished when all its tasks are. It comes back with a new open task. Nothing is deleted: `read <task>` and the entry **Finished** on the page show the old messages. A message that names you is still shown once.
+- For those who build CROSSROADS with Claude: `.claude/rules/costs.md` holds the rules for cheap work.
 - Repaired: a seat that left with a task in work can join again on the same computer.
 - Repaired: a Git hook of the program never calls itself, also after `outbox.db` was lost. Before, each commit could hang.
 
